@@ -3,6 +3,12 @@ from config import Config
 from utils import Utils
 from collections import Counter
 from front import exibir_painel_geral
+from banco.banco_csv import BancoCSV
+
+
+#criar banco de dados
+banco = BancoCSV()
+
 
 # Recolhendo os dados da API (Apenas os 3 aplicativos ativos)
 whatsApp = reviews(
@@ -38,7 +44,6 @@ appsChavesBasicas = {}
 for appApiDatas in [whatsApp, instagram, spotify]:
     appsChavesBasicas[nomeApps[contador]] = Config.tratarDadosBrutos(appApiDatas[0])
     contador += 1
-
 
 # Filtrando os dados da API
 configWhatsApp = Config(list(whatsApp)[0])
@@ -119,6 +124,12 @@ aplicativos = {
     "Instagram": appInstagram,
     "Spotify": appSpotify
 }
+
+
+
+# salvando os dados no banco de dados
+banco.salvar(appsChavesBasicas)
+
 
 # --- CHAMA O PAINEL DE FORMA LIMPA ---
 exibir_painel_geral(
