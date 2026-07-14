@@ -106,5 +106,3 @@ def principaisElogios(appsConfigurados: list): #mesmo que o anterior, mas para e
 
 # salvando os dados no banco de dados
 banco.salvar(appsChavesBasicas)
-
-print(banco.carregar("WhatsApp"))
