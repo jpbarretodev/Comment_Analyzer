@@ -1,16 +1,18 @@
-import pandas as pd
+import pandas as pd #converte listas de dicionários em arquivos CSV e também faz o processo inverso.
 import os
 
 class BancoCSV:
 
-    def __init__(self):
+    def __init__(self): #cria a pasta do CSV e o arquivo de índice
         self.indice = "apps.csv"
         self.pasta = "apps"
 
     def salvar(self, apps):
 
+        #cria a pasta caso nao exista
         os.makedirs(self.pasta, exist_ok=True)
 
+        #
         indice = []
 
         for i, (nome, comentarios) in enumerate(apps.items(), start=1):

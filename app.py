@@ -2,7 +2,6 @@ from google_play_scraper import Sort, reviews
 from config import Config
 from utils import Utils
 from collections import Counter
-from front import exibir_painel_geral
 from banco.banco_csv import BancoCSV
 
 
@@ -37,7 +36,7 @@ spotify = reviews (
 
 nomeApps = ["WhatsApp", "Instagram", "Spotify"]
 
-contador = 0 # fiz isso aqui por preguiça, realmente
+contador = 0 
 
 # limpando as chaves desnecessarias e mantendo os dados originais e guardando numa lista
 appsChavesBasicas = {}
@@ -46,9 +45,9 @@ for appApiDatas in [whatsApp, instagram, spotify]:
     contador += 1
 
 # Filtrando os dados da API
-configWhatsApp = Config(list(whatsApp)[0])
-configInstagram = Config(list(instagram)[0])
-configSpotify = Config(list(spotify)[0])
+configWhatsApp = Config(whatsApp[0])
+configInstagram = Config(instagram[0])
+configSpotify = Config(spotify[0])
 
 
 # Gerando os objetos configurados
@@ -60,19 +59,8 @@ appSpotify = Utils(configSpotify.limparComentario())
 for app in [appWhatsApp, appInstagram, appSpotify]:
 	app.colherInformacoesAplicativo() # todos os aplicativos já estando com os dados recolhidos prontos para uso
       
-#criando a função de escrever
-def escreverArquivo(descricoes: dict, nomeApp: str):
-            with open (f"avaliacoesOriginais/{nomeApp}", "w", encoding="utf-8") as file:
-                for descriptionApp in descricoes:
-                    file.write(f"{descriptionApp}\n\n")
-
-# gerando os arquivos .txt
-for app in nomeApps:
-      escreverArquivo(appsChavesBasicas[app], f"{app}.txt")
-
-
 # recolhendo os dados finais de comparação
-def maiorAvaliacao(appsConfigurados: list):
+def maiorAvaliacao(appsConfigurados: list): #lista das avaliacoes de todos os apps appWhatsapp.estrela
     appMaiorAvaliacao = {
           "nomeApp": "",
           "mediaNota": 0
@@ -85,21 +73,21 @@ def maiorAvaliacao(appsConfigurados: list):
 
     return appMaiorAvaliacao
 
-def menorAvaliacao(appsConfigurados: list):
+def menorAvaliacao(appsConfigurados: list): #mesmo que o anterior, mas para a menor avaliação
       
     appMenorAvaliacao = {
-        "nomeApp": appsConfigurados[0]["nomeApp"],
-        "mediaNota": appsConfigurados[0]["score"]
+        "nomeApp": "",
+        "mediaNota": 6
       }
 
-    for app in appsConfigurados[1:]:
+    for app in appsConfigurados:
             if app["score"] < appMenorAvaliacao["mediaNota"]:
                   appMenorAvaliacao["nomeApp"] = app["nomeApp"]
                   appMenorAvaliacao["mediaNota"] = app["score"]
 
     return appMenorAvaliacao
 
-def principaisProblemas(appsConfigurados: list):
+def principaisProblemas(appsConfigurados: list): #lista de principais Criticas appWhatsapp.principaisCriticas
     criticas = []
 
     for critica in appsConfigurados:
@@ -107,7 +95,7 @@ def principaisProblemas(appsConfigurados: list):
 
     return Counter(criticas).most_common(3)    
 
-def principaisElogios(appsConfigurados: list):
+def principaisElogios(appsConfigurados: list): #mesmo que o anterior, mas para elogios appWhatsapp.principaisElogios
     elogios = []
 
     for elogio in appsConfigurados:
@@ -116,28 +104,7 @@ def principaisElogios(appsConfigurados: list):
     return Counter(elogios).most_common(3)
 
 
-# preparação da chamada do front (Front feito pela IA)
-
-# --- MONTA O DICIONÁRIO DE CONFIGURAÇÃO ---
-aplicativos = {
-    "WhatsApp": appWhatsApp,
-    "Instagram": appInstagram,
-    "Spotify": appSpotify
-}
-
-
-
 # salvando os dados no banco de dados
 banco.salvar(appsChavesBasicas)
 
-
-# --- CHAMA O PAINEL DE FORMA LIMPA ---
-exibir_painel_geral(
-    aplicativos=aplicativos, 
-    nomeApps=nomeApps, 
-    maiorAvaliacao=maiorAvaliacao, 
-    menorAvaliacao=menorAvaliacao, 
-    principaisProblemas=principaisProblemas, 
-    principaisElogios=principaisElogios,
-    appsChavesBasicas=appsChavesBasicas
-)
+print(banco.carregar("WhatsApp"))

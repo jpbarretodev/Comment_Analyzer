@@ -20,10 +20,10 @@ class Utils(KeyWords):
         self.palavraMaisFrequente = ""
 
         # Informações sobre os comentários
-        self.exemploComentariosPositivos = []
-        self.exemploComentariosNegativos = []
-        self.principaisElogios = []
-        self.principaisCriticas = []
+        self.exemploComentariosPositivos = [] #todos os comentarios positivos
+        self.exemploComentariosNegativos = [] #todos os comentarios negativos
+        self.principaisElogios = [] #3 primeiros elogios
+        self.principaisCriticas = [] #3 primeiras criticas
         self.estrelas = {}
 
     def getQuantidadeComentarios(self):
